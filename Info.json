@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "name": "Sylva Yard Crossover",
   "author": "jamesplotts",
-  "description": "Adds a crossover at Sylva between the paperboard lead and the track to switch Nxsq, so the two make a run-around loop.",
+  "description": "Adds a crossover at the north end of the Sylva yard between the paperboard lead and the main line's siding.",
   "dependencies": {
     "required": ["rr/game >=0.6.0"]
   }

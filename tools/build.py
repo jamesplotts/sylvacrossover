@@ -1,23 +1,45 @@
-# Writes Data/Map.json: switch nodes on Sd2v and Skmy, the halves of each, and the crossover.
+# Writes Data/Map.json: switch nodes on the paperboard lead (Sgoj) and the siding (Sgru), the
+# halves of each, and the crossover between them. The crossover has a middle node whose height
+# and grade are solved so each switch's frog is level: the game only draws a switch (points, frog
+# and stand) if the inner rails of its two legs meet within 2 cm.
 from design import *
-DA, DB = 15, 155
+from scipy.optimize import least_squares
+DA, DB = 16, 62
 P = 'jamesplotts/sylvacrossover/'
 A, B, link = design(DA, DB)
+pM, vM = at(link, length(link) / 2)
+M = node(pM, vM)
+nodes = dict(N); nodes.update({P + 'switch-lead': A, P + 'switch-siding': B, P + 'middle': M})
+
+def residual(x):
+    M['position'][1] = x[0]; M['rotation'][0] = x[1]
+    d1 = frog_diff(P + 'switch-lead', 'Ncxm', P + 'middle', nodes)
+    d2 = frog_diff(P + 'switch-siding', 'Np66', P + 'middle', nodes)
+    return [d1 * 10, d2 * 10]
+fit = least_squares(residual, [pM[1], M['rotation'][0]], diff_step=1e-3)
+M['position'][1] = round(float(fit.x[0]), 3); M['rotation'][0] = round(float(fit.x[1]), 4)
+
+sgru = S['Sgru']
 mod = {'graph': {
-    'nodes': {P + 'switch-west': A, P + 'switch-east': B},
+    'nodes': {P + 'switch-lead': A, P + 'middle': M, P + 'switch-siding': B},
     'segments': {
-        # Sd2v keeps its id on the longer, south half; Skmy on its north half.
-        P + 'sd2v-north': {'a': 'Njaw', 'b': P + 'switch-west', 'groupId': 'sylva-paperboard'},
-        'Sd2v': {'a': P + 'switch-west', 'b': 'Nxsq', 'groupId': 'sylva-paperboard'},
-        'Skmy': {'a': 'N8f9', 'b': P + 'switch-east', 'groupId': 'sylva-paperboard'},
-        P + 'skmy-south': {'a': P + 'switch-east', 'b': 'Nntj', 'groupId': 'sylva-paperboard'},
-        P + 'crossover': {'a': P + 'switch-west', 'b': P + 'switch-east', 'groupId': 'sylva-paperboard'},
+        # Each track keeps its id on its longer half. The siding keeps its low routing priority.
+        P + 'sgoj-north': {'a': 'Nll7', 'b': P + 'switch-lead', 'groupId': 'sylva-paperboard'},
+        'Sgoj': {'a': P + 'switch-lead', 'b': 'Ncxm', 'groupId': 'sylva-paperboard'},
+        'Sgru': {'a': P + 'switch-siding', 'b': 'Np66', 'groupId': sgru['groupId'], 'priority': sgru['priority']},
+        P + 'sgru-south': {'a': 'N7w9', 'b': P + 'switch-siding', 'groupId': sgru['groupId'], 'priority': sgru['priority']},
+        P + 'crossover-1': {'a': P + 'switch-lead', 'b': P + 'middle', 'groupId': 'sylva-paperboard'},
+        P + 'crossover-2': {'a': P + 'middle', 'b': P + 'switch-siding', 'groupId': 'sylva-paperboard'},
     }}}
 json.dump(mod, open('../Data/Map.json', 'w'), indent=2)
-# How far the split halves stray from the original track.
-for N2, old, halves in [('Sd2v', sd2v, [('Njaw', P+'switch-west'), (P+'switch-west', 'Nxsq')]),
-                        ('Skmy', skmy, [('N8f9', P+'switch-east'), (P+'switch-east', 'Nntj')])]:
-    nn = dict(N); nn.update(mod['graph']['nodes'])
-    pts = [p for a, b in halves for p in bez(nn[a], nn[b], 200)]
-    print(N2, 'max shift %.3f m' % max(min(math.dist(p, q) for q in old) for p in pts))
-print('A', A); print('B', B); print('R %.0f m, length %.1f m' % (radius(link), length(link)))
+nodes.update(mod['graph']['nodes'])
+for old, halves in [(('Nll7', 'Ncxm'), [('Nll7', P+'switch-lead'), (P+'switch-lead', 'Ncxm')]),
+                    (('N7w9', 'Np66'), [('N7w9', P+'switch-siding'), (P+'switch-siding', 'Np66')])]:
+    o = bez(N[old[0]], N[old[1]], 3000)
+    pts = [p for a, b in halves for p in bez(nodes[a], nodes[b], 100)]
+    print(old, 'max shift %.3f m' % max(min(math.dist(p, q) for q in o) for p in pts))
+cross = bez(nodes[P+'switch-lead'], M, 150) + bez(M, nodes[P+'switch-siding'], 150)[1:]
+print('crossover: R %.0f m, length %.1f m, middle %s' % (radius(cross), length(cross), M))
+print('closest to main %.1f m' % min(gap(cross, main)))
+for sw, through in [(P+'switch-lead', 'Ncxm'), (P+'switch-siding', 'Np66')]:
+    print(sw, 'frog height diff %.1f cm' % (100 * frog_diff(sw, through, P+'middle', nodes)))

@@ -1,55 +1,74 @@
 {
   "graph": {
     "nodes": {
-      "jamesplotts/sylvacrossover/switch-west": {
+      "jamesplotts/sylvacrossover/switch-lead": {
         "position": [
-          25311.41,
-          625.772,
-          -420.119
+          25371.561,
+          627.331,
+          -256.354
         ],
         "rotation": [
-          0.4049,
-          209.3477,
+          0.6519,
+          198.1541,
           0.0
         ]
       },
-      "jamesplotts/sylvacrossover/switch-east": {
+      "jamesplotts/sylvacrossover/middle": {
         "position": [
-          25279.259,
-          625.014,
-          -526.996
+          25354.736,
+          626.457,
+          -319.52
         ],
         "rotation": [
-          0.394,
-          198.9465,
+          0.3168,
+          194.2845,
+          0.0
+        ]
+      },
+      "jamesplotts/sylvacrossover/switch-siding": {
+        "position": [
+          25335.176,
+          626.078,
+          -381.864
+        ],
+        "rotation": [
+          0.3985,
+          201.4769,
           0.0
         ]
       }
     },
     "segments": {
-      "jamesplotts/sylvacrossover/sd2v-north": {
-        "a": "Njaw",
-        "b": "jamesplotts/sylvacrossover/switch-west",
+      "jamesplotts/sylvacrossover/sgoj-north": {
+        "a": "Nll7",
+        "b": "jamesplotts/sylvacrossover/switch-lead",
         "groupId": "sylva-paperboard"
       },
-      "Sd2v": {
-        "a": "jamesplotts/sylvacrossover/switch-west",
-        "b": "Nxsq",
+      "Sgoj": {
+        "a": "jamesplotts/sylvacrossover/switch-lead",
+        "b": "Ncxm",
         "groupId": "sylva-paperboard"
       },
-      "Skmy": {
-        "a": "N8f9",
-        "b": "jamesplotts/sylvacrossover/switch-east",
+      "Sgru": {
+        "a": "jamesplotts/sylvacrossover/switch-siding",
+        "b": "Np66",
+        "groupId": "sy-db",
+        "priority": -1
+      },
+      "jamesplotts/sylvacrossover/sgru-south": {
+        "a": "N7w9",
+        "b": "jamesplotts/sylvacrossover/switch-siding",
+        "groupId": "sy-db",
+        "priority": -1
+      },
+      "jamesplotts/sylvacrossover/crossover-1": {
+        "a": "jamesplotts/sylvacrossover/switch-lead",
+        "b": "jamesplotts/sylvacrossover/middle",
         "groupId": "sylva-paperboard"
       },
-      "jamesplotts/sylvacrossover/skmy-south": {
-        "a": "jamesplotts/sylvacrossover/switch-east",
-        "b": "Nntj",
-        "groupId": "sylva-paperboard"
-      },
-      "jamesplotts/sylvacrossover/crossover": {
-        "a": "jamesplotts/sylvacrossover/switch-west",
-        "b": "jamesplotts/sylvacrossover/switch-east",
+      "jamesplotts/sylvacrossover/crossover-2": {
+        "a": "jamesplotts/sylvacrossover/middle",
+        "b": "jamesplotts/sylvacrossover/switch-siding",
         "groupId": "sylva-paperboard"
       }
     }
