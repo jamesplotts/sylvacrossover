@@ -1,15 +1,15 @@
 # Sylva Yard Crossover
 
 A small track mod for Railroader 0.6. At the north end of the Sylva yard, the paperboard lead and the main line's siding run side by side, about 6 to 11 m apart. This mod adds a crossover between them, with a switch on each:
-- On the paperboard lead, about 46 m before the switch where the lead splits (Ncxm).
-- On the siding, about 62 m past the switch where the siding leaves the main (Np66).
+- On the paperboard lead, about 88 m before the switch where the lead splits (Ncxm).
+- On the siding, about 66 m past the switch where the siding leaves the main (Np66), just before the siding straightens out.
 
 Trains can then move between the siding and the paperboard tracks without going out onto the main.
 
-- The crossover is 131 m long, an S-curve no tighter than about 425 m radius. Where it passes the main/siding switch it stays at least 4.2 m from the main.
+- The crossover is 179 m long, a gentle S-curve (no tighter than about 800 m radius). The two tracks are only about 11 m apart where it passes between switches Ncxm and Np66, and it stays at least 4.6 m from Ncxm, 5.2 m from Np66 and 4.5 m from the main.
 - Both switches pass the game's frog check, so the game draws them with points, frogs and switch stands. The crossover has a middle point whose height and grade are set so the rails of each switch's two legs meet level.
 - The crossover is in the paperboard tracks' group (`sylva-paperboard`), so it opens with them.
-- Neither track is moved. Each is split at its new switch, and the halves stay within 15 cm of the original curves (1 cm on the lead). Sgoj and Sgru keep their ids on their longer halves, and both halves of the siding keep its low routing priority.
+- Neither track is moved. Each is split at its new switch, and the halves stay within 8 cm of the original curves. Sn9c and Sgru keep their ids on their longer halves, and both halves of the siding keep its low routing priority.
 
 ## Install
 
