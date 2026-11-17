@@ -5,5 +5,5 @@ from design import *
 mod = json.load(open('../Data/Map.json'))['graph']
 N.update(mod['nodes'])
 P = 'jamesplotts/sylvacrossover/'
-for sw, through in [(P + 'switch-lead', 'Ncxm'), (P + 'switch-siding', 'Np66')]:
+for sw, through in [(P + 'switch-lead', 'Nll7'), (P + 'switch-siding', 'Np66')]:
     print(sw, 'frog height difference %.1f cm' % (100 * frog_diff(sw, through, P + 'middle', N)))

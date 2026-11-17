@@ -4,7 +4,7 @@
 # and stand) if the inner rails of its two legs meet within 2 cm.
 from design import *
 from scipy.optimize import least_squares
-DA, DB = -28, 66
+DA, DB = -66, 66
 P = 'jamesplotts/sylvacrossover/'
 A, B, link = design(DA, DB)
 pM, vM = at(link, length(link) / 2)
@@ -13,7 +13,7 @@ nodes = dict(N); nodes.update({P + 'switch-lead': A, P + 'switch-siding': B, P +
 
 def residual(x):
     M['position'][1] = x[0]; M['rotation'][0] = x[1]
-    d1 = frog_diff(P + 'switch-lead', 'Ncxm', P + 'middle', nodes)
+    d1 = frog_diff(P + 'switch-lead', 'Nll7', P + 'middle', nodes)
     d2 = frog_diff(P + 'switch-siding', 'Np66', P + 'middle', nodes)
     return [d1 * 10, d2 * 10]
 fit = least_squares(residual, [pM[1], M['rotation'][0]], diff_step=1e-3)
@@ -42,5 +42,5 @@ cross = bez(nodes[P+'switch-lead'], M, 150) + bez(M, nodes[P+'switch-siding'], 1
 print('crossover: R %.0f m, length %.1f m, middle %s' % (radius(cross), length(cross), M))
 flat = lambda q, p: math.dist([q[0], q[2]], [p[0], p[2]])
 print('clear of main %.1f m, of Ncxm %.1f m, of Np66 %.1f m' % (min(gap(cross, main)), min(flat(q, N['Ncxm']['position']) for q in cross), min(flat(q, N['Np66']['position']) for q in cross)))
-for sw, through in [(P+'switch-lead', 'Ncxm'), (P+'switch-siding', 'Np66')]:
+for sw, through in [(P+'switch-lead', 'Nll7'), (P+'switch-siding', 'Np66')]:
     print(sw, 'frog height diff %.1f cm' % (100 * frog_diff(sw, through, P+'middle', nodes)))
