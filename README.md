@@ -13,7 +13,7 @@ Trains can then move between the siding and the paperboard tracks without going 
 
 ## Changes
 
-- **0.1.1:** the paperboard-lead switch moves 38 m north. Its frog was past the next track node, so the game couldn't lay the switch out ("Switch tracks do not intersect" in the log) and fell back to drawing it the slow way.
+- **0.1.2:** the paperboard-lead switch moves 38 m north. Its frog was past the next track node, so the game couldn't lay the switch out ("Switch tracks do not intersect" in the log) and fell back to drawing it the slow way.
 - **0.1.0:** first release.
 
 ## Install
@@ -22,7 +22,7 @@ Copy this folder (`Info.json`, `Data/`, `Scripts/`) to `Documents\Railroader\Mod
 
 Before loading an existing save with it for the first time, move any cars off the paperboard lead and the siding near the new switches. Those pieces of track are replaced, so cars sitting on them can't be placed.
 
-If you're updating from 0.1.0, do the same: the lead switch has moved.
+If you're updating from an earlier version, do the same: the lead switch has moved.
 
 ## How it works
 
