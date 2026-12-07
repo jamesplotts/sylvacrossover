@@ -1,5 +1,5 @@
 # Draws a plan of the crossover and the yard around it, looking south toward the mills, for the
-# Nexus page: python3 plan.py <out.png> [--bare] (bare: tracks only, for the header)
+# Header/catalog diagram: python3 plan.py <out.png> [--bare] (bare: tracks only, for the header)
 import sys
 from design import *
 from PIL import Image, ImageDraw, ImageFont
