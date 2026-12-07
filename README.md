@@ -1,5 +1,7 @@
 # Sylva Yard Crossover
 
+Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=sylvacrossover
+
 A small track mod for Railroader 0.6. At the north end of the Sylva yard, the paperboard lead and the main line's siding run side by side, about 6 to 11 m apart. This mod adds a crossover between them, with a switch on each:
 - On the paperboard lead, about 130 m before the switch where the lead splits (Ncxm).
 - On the siding, about 66 m past the switch where the siding leaves the main (Np66), just before the siding straightens out.
