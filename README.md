@@ -1,5 +1,7 @@
 # Sylva Yard Crossover
 
+**Download:** [railroadermods.com/mod/sylvacrossover](https://railroadermods.com/mod/sylvacrossover) (virus-scanned releases), or install and keep it updated with the [Switchyard mod manager](https://github.com/jamesplotts/switchyard).
+
 Mod Catalog: https://jamesplotts.github.io/railroader-mods/#mod=sylvacrossover
 
 A small track mod for Railroader 0.6. At the north end of the Sylva yard, the paperboard lead and the main line's siding run side by side, about 6 to 11 m apart. This mod adds a crossover between them, with a switch on each:
